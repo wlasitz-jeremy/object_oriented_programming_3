@@ -164,7 +164,21 @@ public class MyDList {
 	}
 
 	public String removeLast() {
-		return null;
+		if (this.tail == null) {
+			return null;
+		}
+
+		String item = this.tail.getElement();
+		this.tail = this.tail.getPrev();
+
+		if (this.tail != null) {
+			this.tail.setNext(null);
+		} else {
+			this.head = null;
+		}
+
+		this.size--;
+		return item;
 	}
 
 	public String get(int index) {
