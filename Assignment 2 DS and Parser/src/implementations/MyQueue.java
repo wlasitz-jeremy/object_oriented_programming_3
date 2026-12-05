@@ -1,6 +1,7 @@
 package implementations;
 
 import exceptions.EmptyQueueException;
+
 import utilities.Iterator;
 import utilities.QueueADT;
 
@@ -27,5 +28,107 @@ import utilities.QueueADT;
  */
 public class MyQueue implements QueueADT
 {
+
+	private MyDLL queue = new MyDLL();
+	
+	@Override
+	public void enqueue(String toAdd) throws NullPointerException {
+		if (toAdd == null) {
+			throw new NullPointerException("Cannot add null to the queue.");
+		} else {
+			queue.add(toAdd);
+		}
+	}
+
+	@Override
+	public String dequeue() throws EmptyQueueException {
+		if (queue.isEmpty()) {
+			throw new EmptyQueueException("Cannot dequeue from an empty queue.");
+		} else {
+			String removedElement = queue.remove(0);
+			return removedElement;
+		}
+	}
+
+	@Override
+	public String peek() throws EmptyQueueException {
+		if (queue.isEmpty()) {
+			throw new EmptyQueueException("Cannot peek at an empty queue.");
+		} else {
+			return queue.get(0);
+		}
+	}
+
+	@Override
+	public void dequeueAll() {
+		queue.clear();
+	}
+
+	@Override
+	public boolean isEmpty() {
+		return queue.isEmpty();
+	}
+
+	@Override
+	public boolean contains(String toFind) throws NullPointerException {
+		if (toFind == null) {
+			throw new NullPointerException("Cannot search for null in the queue.");
+		} else if (queue.contains(toFind)) {
+			return true;
+		}
+		return false;
+	}
+
+	@Override
+	public int search(String toFind) {
+		if (toFind == null) {
+			return -1;
+		} else {
+			int found = queue.indexOf(toFind);
+			if (found == -1) {
+				return -1;
+			} else {
+				return found + 1;
+			}
+		}
+	}
+
+	@Override
+	public Iterator iterator() {
+		return queue.iterator();
+	}
+
+	@Override
+	public boolean equals(QueueADT that) {
+		if (that == null) {
+			return false;
+		} else if (this.size() != that.size()) {
+			return false;
+		} else {
+			Iterator thisIterator = this.iterator();
+			Iterator thatIterator = that.iterator();
+			while (thisIterator.hasNext() && thatIterator.hasNext()) {
+				String thisElement = thisIterator.next();
+				String thatElement = thatIterator.next();
+				if (!thisElement.equals(thatElement)) {
+					return false;
+				}
+			}
+			return true;
+		}
+	}
+
+	@Override
+	public String[] toArray(String[] holder) throws NullPointerException {
+		if (holder == null) {
+			throw new NullPointerException("Cannot convert to array with null holder.");
+		}
+		return queue.toArray(holder);
+	}
+
+	@Override
+	public int size() {
+		return queue.size();
+	}
     
 }
