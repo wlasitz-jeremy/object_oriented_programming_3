@@ -1,0 +1,8 @@
+CVD-2054 -> [res/log1.txt: 9]  (Frequency: 1)
+HGF-3387 -> [res/log1.txt: 6]  (Frequency: 1)
+PLK-7710 -> [res/log1.txt: 7]  (Frequency: 1)
+MNB-6048 -> [res/log1.txt: 4]  (Frequency: 1)
+KXP-7752 -> [res/log1.txt: 3]  (Frequency: 1)
+RTA-9123 -> [res/log1.txt: 5]  (Frequency: 1)
+ZLD-1934 -> [res/log1.txt: 2, 10]  (Frequency: 2)
+QTR-4821 -> [res/log1.txt: 1, 8]  (Frequency: 2)
